@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人简介 · 贾紫晨</title>
+    <style>
+        /* ---------- 全局重置 & 基础 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+            padding: 2.5rem 2rem;
+            transition: padding 0.3s;
+        }
+
+        /* ---------- 排版 ---------- */
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #e2e8f0, transparent);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ---------- 头像 & 头部 ---------- */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .avatar-wrapper {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 纯 CSS 头像占位 (如果图片加载失败, 显示首字母) */
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #4f46e5;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .profile-info h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-info .title {
+            font-size: 1.1rem;
+            color: #4f46e5;
+            font-weight: 500;
+            background: #eef2ff;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.2rem;
+        }
+
+        .profile-info .bio {
+            margin-top: 0.6rem;
+            color: #475569;
+            max-width: 500px;
+        }
+
+        /* ---------- 技能标签 ---------- */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .skill-tag {
+            background: #f1f5f9;
+            padding: 0.35rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .skill-tag:hover {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.10);
+        }
+
+        /* ---------- 教育经历 (时间线风格) ---------- */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            padding-left: 1rem;
+            border-left: 3px solid #e2e8f0;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+
+        .timeline-item:hover {
+            border-left-color: #818cf8;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            border: 3px solid #818cf8;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            flex-shrink: 0;
+            width: 80px;
+            font-weight: 600;
+            color: #4f46e5;
+            font-size: 0.95rem;
+            padding-top: 0.1rem;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .timeline-content .meta {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.1rem;
+        }
+
+        .timeline-content .desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-top: 0.3rem;
+        }
+
+        /* ---------- 项目卡片 (网格) ---------- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: #fafcff;
+            border-radius: 20px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border: 1px solid #f1f5f9;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: #c7d2fe;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+            background: #ffffff;
+        }
+
+        .project-card .emoji-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #475569;
+            flex: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: auto;
+        }
+
+        .project-card .tags span {
+            background: #f1f5f9;
+            padding: 0.15rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #334155;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---------- 联系方式 ---------- */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            align-items: center;
+            padding: 1rem 0 0.2rem;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            background: #f8fafc;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .contact-link:hover {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            color: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        .contact-link .icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1.2rem;
+                border-radius: 24px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1.2rem;
+            }
+
+            .profile-info .bio {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+
+            .avatar-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                gap: 0.2rem;
+                padding-left: 1.2rem;
+            }
+
+            .timeline-year {
+                width: auto;
+                font-size: 0.85rem;
+            }
+
+            .timeline-item::before {
+                top: 4px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+            }
+
+            .contact-link {
+                justify-content: center;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+
+            .container {
+                padding: 1.2rem 0.8rem;
+                border-radius: 20px;
+            }
+
+            .profile-info h1 {
+                font-size: 1.6rem;
+            }
+
+            .skills-cloud {
+                gap: 0.5rem 0.6rem;
+            }
+
+            .skill-tag {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.9rem;
+            }
+        }
+
+        /* ---------- 工具类 ---------- */
+        .text-muted {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ====== 头部：头像 + 姓名 + 专业 ====== -->
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <!-- 纯 CSS 头像占位 (首字母) 无外部图片依赖 -->
+                <div class="avatar-placeholder">贾</div>
+                <!-- 如需真实图片, 可替换为 <img src="avatar.jpg" alt="头像" /> -->
+            </div>
+            <div class="profile-info">
+                <h1>贾紫晨</h1>
+                <div class="title">全栈开发 · 水利信息化</div>
+                <p class="bio">
+                    华北水利水电大学 · 计算机科学与技术专业。<br />
+                    热爱用代码解决水利与环保领域的实际问题，专注 Web 交互与数据可视化。
+                </p>
+            </div>
+        </header>
+
+        <!-- ====== 技能标签 ====== -->
+        <section class="section">
+            <h2>🛠 技能标签</h2>
+            <div class="skills-cloud">
+                <span class="skill-tag">JavaScript / TypeScript</span>
+                <span class="skill-tag">React &amp; Next.js</span>
+                <span class="skill-tag">Vue 3</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python (FastAPI)</span>
+                <span class="skill-tag">Tailwind CSS</span>
+                <span class="skill-tag">MongoDB / PostgreSQL</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">GIS / 地图可视化</span>
+                <span class="skill-tag">Git &amp; CI/CD</span>
+            </div>
+        </section>
+
+        <!-- ====== 教育经历 ====== -->
+        <section class="section">
+            <h2>🎓 教育经历</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2021 – 2025</div>
+                    <div class="timeline-content">
+                        <h3>计算机科学与技术 · 本科</h3>
+                        <div class="meta">华北水利水电大学 · 信息工程学院</div>
+                        <div class="desc">
+                            主修 Web 开发、数据库系统、GIS 应用。连续三年获得校级奖学金，毕业设计《智慧灌区水量监测平台》获院级优秀。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2018 – 2021</div>
+                    <div class="timeline-content">
+                        <h3>高中 · 理科实验班</h3>
+                        <div class="meta">郑州外国语学校</div>
+                        <div class="desc">
+                            全国中学生信息学竞赛（NOIP）省级一等奖，数学建模省二等奖。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====== 项目卡片 ====== -->
+        <section class="section">
+            <h2>📌 项目作品</h2>
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <div class="emoji-icon">🌊</div>
+                    <h3>智慧灌区水量监测平台</h3>
+                    <p>
+                        基于物联网与 GIS 的灌区水量实时监测系统，支持多站点数据采集、可视化大屏与异常告警。
+                    </p>
+                    <div class="tags">
+                        <span>React</span>
+                        <span>Leaflet</span>
+                        <span>Node.js</span>
+                        <span>InfluxDB</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="emoji-icon">📊</div>
+                    <h3>水文数据可视化仪表盘</h3>
+                    <p>
+                        对接水文站 API，实时展示水位、流速、降雨量等关键指标，支持历史趋势分析与报表导出。
+                    </p>
+                    <div class="tags">
+                        <span>Vue 3</span>
+                        <span>ECharts</span>
+                        <span>Express</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="emoji-icon">🤖</div>
+                    <h3>水利智能问答助手</h3>
+                    <p>
+                        基于大语言模型的水利法规与知识库问答系统，帮助基层水利人员快速获取政策与操作指南。
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>FastAPI</span>
+                        <span>LangChain</span>
+                        <span>Chroma</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="emoji-icon">📱</div>
+                    <h3>河长制巡河小程序</h3>
+                    <p>
+                        河长巡河任务管理、问题上报与闭环跟踪，支持离线记录与照片上传，已服务 200+ 河长。
+                    </p>
+                    <div class="tags">
+                        <span>UniApp</span>
+                        <span>Vue</span>
+                        <span>CloudBase</span>
+                        <span>微信小程序</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====== 联系方式 ====== -->
+        <section class="section">
+            <h2>📬 联系方式</h2>
+            <div class="contact-links">
+
+                <a href="mailto:jiazichen@example.com" class="contact-link">
+                    <span class="icon">✉️</span>
+                    jiazichen@example.com
+                </a>
+
+                <a href="#" class="contact-link">
+                    <span class="icon">🐦</span>
+                    Twitter / X
+                </a>
+
+                <a href="#" class="contact-link">
+                    <span class="icon">💻</span>
+                    GitHub
+                </a>
+
+                <a href="#" class="contact-link">
+                    <span class="icon">🔗</span>
+                    LinkedIn
+                </a>
+
+                <a href="#" class="contact-link">
+                    <span class="icon">📱</span>
+                    +86 138 0000 8888
+                </a>
+
+            </div>
+            <p class="text-muted mt-1" style="margin-top:0.8rem;">
+                欢迎交流 · 可约咖啡 / 远程会议
+            </p>
+        </section>
+
+        <!-- 页脚 (可选) -->
+        <footer style="margin-top:2.5rem; padding-top:1.2rem; border-top:1px solid #f1f5f9; text-align:center; color:#94a3b8; font-size:0.85rem;">
+            © 2026 贾紫晨 · 用 ❤️ 和 键盘 构建
+        </footer>
+
+    </div>
+
+</body>
+</html>
